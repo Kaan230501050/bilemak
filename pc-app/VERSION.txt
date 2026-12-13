@@ -1,0 +1,5 @@
+CNC GRINDER V2 — PC SOFTWARE PROTOTYPE
+Release: 2.0.1
+Scope: Updated Y-axis coordinate convention, centralized machine configuration, relative 3D holder/wheel layout, illustrative 2-flute flat-face contact raster, preliminary axis travel checks, synthetic A-vs-Y helix probe demo, Windows and Linux launch support.
+Status: Development preview only. No STM32 connection, G-code, or machine-control output.
+Patch notes: Fixed GUI startup initialization order; disabled simulation CSV export when configured axis/geometry errors are present.

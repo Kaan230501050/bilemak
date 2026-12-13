@@ -1,0 +1,14 @@
+{
+  "project": "CNC Grinder v2 — Step 1 flat-face preview",
+  "simulation_only": true,
+  "tool": {
+    "flutes": 2,
+    "diameter_mm": 8.0,
+    "stickout_mm": 50.0
+  },
+  "flat_wheel": "flat",
+  "wheel_center_y_mm": null,
+  "wheel_center_y_note": "Not supplied by Kaan; do not replace with a guess.",
+  "visualization_sample_step_mm": 3.0,
+  "absolute_y_verified": false
+}

@@ -1,0 +1,328 @@
+{
+  "config_version": 1,
+  "project": "CNC Grinder v2",
+  "source_document": "BILEMAK — Machine Data and Next Steps for the PC Software, 2026-11-22",
+  "all_dimensions_tentative_until_mechanics_are_built": true,
+  "coordinate_system": {
+    "machine_zero": "center of the holder front face",
+    "tool_axis": "Y",
+    "positive_directions": {
+      "X": "right",
+      "Y": "toward the wheels",
+      "Z": "up"
+    },
+    "C_axis": "vertical axis through the holder-face center",
+    "C_zero": "tool points straight at the wheel periphery",
+    "Z_zero": "wheel center and tool axis are at the same height",
+    "Y_zero": "tool head at its rearmost position",
+    "wheels_fixed_in": [
+      "X",
+      "Y"
+    ],
+    "helix_motion": "A rotation synchronized with Y travel; not X"
+  },
+  "axes": {
+    "X": {
+      "type": "linear",
+      "description": "tool head left-right",
+      "positive_direction": "+X = right",
+      "travel_mm": 300.0,
+      "travel_min_mm_assumption": 0.0,
+      "travel_max_mm_assumption": 300.0,
+      "travel_range_assumption_note": "Document gives 300 mm total travel but does not state the negative-side datum. Confirm origin and usable endpoints before machine use.",
+      "steps_per_mm": 640.0,
+      "max_velocity_mm_s": 40.0,
+      "max_acceleration_mm_s2": 200.0
+    },
+    "Y": {
+      "type": "linear",
+      "description": "tool head along tool axis",
+      "positive_direction": "+Y = toward the wheels",
+      "travel_mm_tentative": 250.0,
+      "travel_min_mm_assumption": 0.0,
+      "travel_max_mm_assumption": 250.0,
+      "travel_range_assumption_note": "Approximately 250 mm; final travel is not yet confirmed.",
+      "steps_per_mm": 640.0,
+      "max_velocity_mm_s": 40.0,
+      "max_acceleration_mm_s2": 200.0
+    },
+    "Z": {
+      "type": "linear",
+      "description": "wheel head up-down",
+      "positive_direction": "+Z = up",
+      "travel_min_mm": -100.0,
+      "travel_max_mm": 100.0,
+      "steps_per_mm": 640.0,
+      "max_velocity_mm_s": 20.0,
+      "max_acceleration_mm_s2": 100.0
+    },
+    "A": {
+      "type": "rotary",
+      "description": "tool rotation around its own Y axis",
+      "travel": "unlimited",
+      "steps_per_revolution": 32000,
+      "steps_per_degree": 88.8888888889,
+      "max_velocity_deg_s": 360.0,
+      "max_acceleration_deg_s2": 1800.0
+    },
+    "C": {
+      "type": "rotary",
+      "description": "tool head swivel around vertical axis",
+      "travel": null,
+      "travel_status": "to be defined",
+      "steps_per_revolution": 3200,
+      "steps_per_degree": 8.8888888889,
+      "max_velocity_deg_s": 180.0,
+      "max_acceleration_deg_s2": 900.0
+    }
+  },
+  "controller_limits": {
+    "controller": "STM32 Nucleo-F401RE",
+    "segment_time_us": 1000,
+    "max_steps_per_axis_per_segment": 50,
+    "max_step_rate_hz": 50000,
+    "segment_count_per_packet_min": 1,
+    "segment_count_per_packet_max": 40,
+    "queue_target_segments": 100,
+    "queue_target_ms": 100,
+    "queue_dry_link_lost_ms": 30,
+    "heartbeat_interval_ms": 100,
+    "outputs_link_lost_timeout_ms": 500
+  },
+  "holder": {
+    "stickout_from_head_mm": 40.0,
+    "body_diameter_mm": 50.0,
+    "total_length_mm": 40.0,
+    "taper_length_mm": 15.0,
+    "front_face_diameter_mm": 40.0,
+    "body_straight_length_mm": 25.0,
+    "axis": "Y",
+    "front_face_is_machine_zero": true,
+    "minimum_required_clearance_mm": null
+  },
+  "wheels": {
+    "common_type": "diamond",
+    "count": 3,
+    "diameter_mm": 150.0,
+    "radius_mm": 75.0,
+    "thickness_mm": 12.0,
+    "spindle_axis": "X",
+    "contact_surface": "periphery",
+    "wheel_motor": "on/off only, fixed speed",
+    "center_z_mm": 0.0,
+    "center_y_mm": null,
+    "center_y_status": "not specified in Kaan's document; must be measured or supplied before absolute Y travel validation",
+    "items": [
+      {
+        "id": "flat",
+        "name": "Flat wheel",
+        "edge": "flat",
+        "center_x_mm": 60.0,
+        "gap_before_mm": null,
+        "used_for_steps": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "finish",
+        "name": "Finish wheel",
+        "edge": "45 degree",
+        "center_x_mm": 172.0,
+        "gap_before_mm": 100.0,
+        "used_for_steps": [
+          4
+        ]
+      },
+      {
+        "id": "rough",
+        "name": "Rough wheel",
+        "edge": "45 degree",
+        "center_x_mm": 224.0,
+        "gap_before_mm": 40.0,
+        "used_for_steps": [
+          4
+        ]
+      }
+    ],
+    "wheel_selection_rule": "Tools diameter <= 6 mm use finish wheel only in step 4; larger tools use rough then finish.",
+    "edge_profile_note": "Finish and rough wheels have a 45-degree edge; bevel width and detailed profile are not specified in the source document and are not modeled."
+  },
+  "tool": {
+    "material": "carbide",
+    "geometry": "flat end mill",
+    "cut_direction": "right-hand cut",
+    "helix_direction": "right-hand helix",
+    "supported_flutes": [
+      2,
+      3,
+      4
+    ],
+    "diameter_min_mm": 4.0,
+    "diameter_max_mm": 20.0,
+    "stickout_min_mm_tentative": 10.0,
+    "stickout_max_mm": 200.0,
+    "initial_development_flutes": 2,
+    "example_diameter_mm_for_preview_only": 8.0,
+    "example_stickout_mm_for_preview_only": 50.0,
+    "example_helix_angle_deg_for_probe_demo": 30.0,
+    "probe_demo_travel_y_mm": 20.0
+  },
+  "grinding_order": [
+    {
+      "step": 1,
+      "name": "Flat cut of end face",
+      "status": "current development target",
+      "wheel_id": "flat"
+    },
+    {
+      "step": 2,
+      "name": "Secondary clearance on each end tooth",
+      "status": "later"
+    },
+    {
+      "step": 3,
+      "name": "Primary clearance on each end tooth",
+      "status": "later"
+    },
+    {
+      "step": 4,
+      "name": "Gash between end teeth",
+      "status": "later"
+    },
+    {
+      "step": 5,
+      "name": "Outside of side flutes (helix)",
+      "status": "later"
+    }
+  ],
+  "angles": {
+    "primary_clearance_default_deg": 7.0,
+    "primary_clearance_min_deg": 5.0,
+    "primary_clearance_max_deg": 10.0,
+    "secondary_clearance_formula": "primary clearance + 10 degrees",
+    "dish_angle_deg": 0.0,
+    "gash_angle_deg": null
+  },
+  "probes": {
+    "probe_1": "tool length",
+    "probe_2": "flute position and helix",
+    "probe_3": "diameter",
+    "manual_entry_also_supported": true
+  },
+  "flat_cut_preview": {
+    "wheel_id": "flat",
+    "tool_flutes_default": 2,
+    "raster_sample_step_mm": 1.0,
+    "raster_sample_step_note": "Display sampling only; not a feed rate or approved machining stepover.",
+    "path_kind": "illustrative end-face contact-point raster in the XZ face plane",
+    "assumptions": [
+      "C=0 and A=0 for the initial flat-face visualization.",
+      "The flat wheel periphery is represented by its nominal tangent at the near-Y side.",
+      "The path is a visualization of end-face coverage, not a validated wheel-center trajectory or machining program.",
+      "Absolute Y position is unavailable until the flat wheel center Y coordinate is supplied."
+    ],
+    "sample_step_min_mm": 0.25,
+    "sample_step_max_mm": 6.0
+  },
+  "pc_stm32_protocol": {
+    "version": 4,
+    "link": "USB ST-LINK virtual serial port",
+    "linux_device_example": "/dev/ttyACM0",
+    "baud": 230400,
+    "data_bits": 8,
+    "parity": "N",
+    "stop_bits": 1,
+    "framing": "COBS(type[1] | data[n] | CRC16[2]) followed by 0x00",
+    "byte_order": "little-endian",
+    "crc": {
+      "name": "CRC-16/CCITT-FALSE",
+      "polynomial": "0x1021",
+      "initial": "0xFFFF",
+      "coverage": "type + data",
+      "stored_byte_order": "little-endian"
+    },
+    "max_encoded_frame_bytes": 255,
+    "pc_to_stm32_messages": {
+      "HELLO": "0x01",
+      "SEGMENTS": "0x10; seq u8, n u8, n x (5 x i8 step deltas for X,Y,Z,A,C); n=1..40; each delta -50..+50 per 1ms segment",
+      "STOP": "0x20",
+      "RESUME": "0x21; next_seq u8",
+      "SET_POSITION": "0x22; 5 x i32; stopped only",
+      "PROBE_ARM": "0x23; input u8, flags u8; IDLE with empty queue only; flags bit 0: 0=trigger on contact, 1=trigger on release",
+      "PROBE_DISARM": "0x24",
+      "SET_OUTPUTS": "0x25; bits u8; bit0 wheel, bit1 coolant; OFF always accepted; ON refused during E-stop or outside IDLE/RUN",
+      "HEARTBEAT": "0x26; every 100ms"
+    },
+    "stm32_to_pc_messages": {
+      "INFO": "0x81; 8 bytes; proto, fw, naxes, max_steps, queue_len u16, seg_us u16",
+      "STATUS": "0x82; 81 bytes; state, fault, queue, rx_total, next_seq, inputs, probe, outputs, pos[5], end[5], probe_pos[5], underruns, rx_errors, dropped, isr_max"
+    },
+    "status_states": {
+      "0": "IDLE",
+      "1": "RUN",
+      "2": "STOPPING",
+      "3": "HOLD",
+      "4": "FAULT"
+    },
+    "fault_codes": {
+      "0": "none",
+      "1": "OVERSPEED",
+      "2": "SEQ",
+      "3": "OVERFLOW",
+      "4": "LINK_LOST",
+      "5": "ESTOP"
+    },
+    "inputs_bits": {
+      "0": "board button",
+      "1": "probe 1",
+      "2": "probe 2",
+      "3": "probe 3",
+      "4": "home X",
+      "5": "home Y",
+      "6": "home Z",
+      "7": "home C",
+      "8": "E-stop"
+    },
+    "segment_rules": [
+      "Sequence increments per packet and wraps 255 to 0; missing or out-of-order sequence is FAULT SEQ.",
+      "Compute step deltas from rounded absolute target positions, then subtract the previous rounded position.",
+      "More than 50 steps on one axis in a 1ms segment is FAULT OVERSPEED; full queue is FAULT OVERFLOW.",
+      "Every motion sequence ends with one all-zero segment."
+    ],
+    "flow_control": "Keep about 100 segments queued; in_flight = sent_total - STATUS.rx_total; fill = STATUS.queue + in_flight; can_send = target_fill - fill.",
+    "safety_notes": [
+      "If queue runs dry during motion and no segment arrives for 30ms, STM32 faults LINK_LOST.",
+      "STOP/board button causes HOLD; errors and E-stop cause FAULT.",
+      "RESUME is refused while E-stop is active.",
+      "STM32 switches wheel and coolant off on STOP, board button, E-stop and every FAULT.",
+      "Heartbeat must run in a background thread every 100ms.",
+      "Before disconnecting, send SET_OUTPUTS 0."
+    ],
+    "implementation_status": "documented only; no serial connection or hardware commands in this milestone",
+    "controller_position_units": "STM32 knows steps only; PC performs mm/degree-to-step conversion.",
+    "probe_states": {
+      "0": "OFF",
+      "1": "ARMED",
+      "2": "HIT",
+      "3": "REJECTED (already active when armed)"
+    },
+    "resume_behavior": "Cancel PC plan, read STATUS.end position, then send RESUME; FAULT requires user confirmation; RESUME refused while E-stop active.",
+    "probe_workflow": [
+      "Wait for IDLE with empty queue.",
+      "Send PROBE_ARM. Start streaming the planned move only after probe state ARMED.",
+      "REJECTED means input is already active; do not move.",
+      "On HIT, read probe_pos, cancel the PC plan, then RESUME.",
+      "If move ends while still ARMED, send PROBE_DISARM.",
+      "Recommended double-touch: fast approach, back off about 1 mm, then slow approach at one tenth speed and use second result."
+    ],
+    "state_transitions": [
+      "IDLE -> RUN when segments arrive; RUN -> IDLE when queue ends.",
+      "STOP or board button: queue cleared, ramp down, HOLD.",
+      "OVERSPEED, SEQ, OVERFLOW, LINK_LOST and E-stop: ramp down, FAULT.",
+      "Probe trigger: faster ramp, then HOLD.",
+      "Wheel and coolant switch off on STOP, board button, E-stop and every FAULT; they stay on after a probe trigger."
+    ]
+  }
+}

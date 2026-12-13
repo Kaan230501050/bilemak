@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+.venv/
+__pycache__/
+*.pyc
+test_stepgen
